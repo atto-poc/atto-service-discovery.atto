@@ -74,3 +74,27 @@ Keep state in explicit owners; use typed operations and bounded queues, with det
 
 Suggested layout: `src/` domain and adapters; `tests/` fixtures; `formal/` models; `bench/` workloads; `docs/` evidence. See [Atto specification](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+### Components and ownership
+Registry actor, lease table, health observer, watch subscribers. Use typed messages, bounded queues and explicit state owners.
+
+### Algorithm and implementation order
+Register immutable service ID plus endpoint, revision and lease. Heartbeats renew matching generation; expire via virtual clock; publish versioned snapshots and deltas. Consumers reject stale updates.
+
+### Executable acceptance workload
+Register 3 services, expire one, restart same ID, reorder watch updates and verify only live endpoints selected.
+
+### Formal obligations
+Check generation freshness, deterministic lease expiry, snapshot/delta equivalence and bounded subscriber queues. Record assumptions, model bounds and counterexamples; model evidence alone is not guest evidence.
+
+### Benchmark
+Registration rate, discovery p99 and convergence delay. Pin workload, source/compiler SHA, actual runner, allocations and peak memory.
+
+### Delivery gates
+- Implement deterministic Atto reference fixture and negative tests.
+- Execute real guest integration and failure-injection tests with bounded resources.
+- Run formal checks and qualify applicable backends independently; AOT and zero-guest-GC need measured evidence. Host-only and zero-step CI are not executed guest results.
+<!-- /atto-poc-implementation-v2 -->
